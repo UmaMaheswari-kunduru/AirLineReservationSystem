@@ -1,0 +1,234 @@
+{
+	"info": {
+		"_postman_id": "airline-reservation-system",
+		"name": "Airline Reservation System",
+		"description": "Complete API collection for Airline Reservation System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Airports",
+			"item": [
+				{
+					"name": "Create Airport",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"airportCode\": \"DEL\",\n  \"locationId\": \"DELHI\",\n  \"description\": \"Indira Gandhi International Airport\",\n  \"country\": \"India\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/airports/create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "airports", "create"]
+						}
+					}
+				},
+				{
+					"name": "Get All Airports",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/airports/all",
+							"host": ["{{base_url}}"],
+							"path": ["api", "airports", "all"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Flights",
+			"item": [
+				{
+					"name": "Create Flight",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"flightId\": \"AI101\",\n  \"originAirportCode\": \"DEL\",\n  \"destinationAirportCode\": \"BOM\",\n  \"duration\": \"2h 15m\",\n  \"scheduleId\": \"SCH001\",\n  \"startingTime\": \"10:00\",\n  \"startingDate\": \"2024-01-15\",\n  \"stoppingDate\": \"2024-01-15\",\n  \"stoppingTime\": \"12:15\",\n  \"price\": 5000.0,\n  \"totalSeats\": 180,\n  \"aircraftModel\": \"Boeing 737\",\n  \"flightStatus\": \"SCHEDULED\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/flights/create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "flights", "create"]
+						}
+					}
+				},
+				{
+					"name": "Get All Flights",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/flights/all",
+							"host": ["{{base_url}}"],
+							"path": ["api", "flights", "all"]
+						}
+					}
+				},
+				{
+					"name": "Get Flight by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/flights/AI101",
+							"host": ["{{base_url}}"],
+							"path": ["api", "flights", "AI101"]
+						}
+					}
+				},
+				{
+					"name": "Search Flights",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"origin\": \"DEL\",\n  \"destination\": \"BOM\",\n  \"date\": \"2024-01-15\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/flights/search",
+							"host": ["{{base_url}}"],
+							"path": ["api", "flights", "search"]
+						}
+					}
+				},
+				{
+					"name": "Reschedule Flight",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"scheduleId\": \"SCH001\",\n  \"newStartingDate\": \"2024-01-16\",\n  \"newStoppingDate\": \"2024-01-16\",\n  \"newStartingTime\": \"11:00\",\n  \"newStoppingTime\": \"13:15\",\n  \"reason\": \"Weather conditions\",\n  \"notificationMessage\": \"Flight rescheduled due to weather\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/flights/SCH001/reschedule",
+							"host": ["{{base_url}}"],
+							"path": ["api", "flights", "SCH001", "reschedule"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Bookings",
+			"item": [
+				{
+					"name": "Create Booking",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"seatId\": \"A1\",\n  \"date\": \"2024-01-15\",\n  \"passengerId\": 1,\n  \"scheduleId\": \"SCH001\",\n  \"paymentId\": \"PAY123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/bookings/create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "bookings", "create"]
+						}
+					}
+				},
+				{
+					"name": "Get All Bookings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/bookings/all",
+							"host": ["{{base_url}}"],
+							"path": ["api", "bookings", "all"]
+						}
+					}
+				},
+				{
+					"name": "Get Basic Booking by Seat ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/bookings/A1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "bookings", "A1"]
+						}
+					}
+				},
+				{
+					"name": "Get Detailed Booking by Seat ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/bookings/details/A1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "bookings", "details", "A1"]
+						}
+					}
+				},
+				{
+					"name": "Get Bookings by Passenger ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/bookings/passenger/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "bookings", "passenger", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Bookings by Schedule ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/bookings/schedule/SCH001",
+							"host": ["{{base_url}}"],
+							"path": ["api", "bookings", "schedule", "SCH001"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080"
+		}
+	]
+}
+
+

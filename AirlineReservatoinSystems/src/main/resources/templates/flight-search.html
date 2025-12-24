@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Search - Airline Reservation System</title>
+    <link rel="stylesheet" th:href="@{/css/flight-search.css}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="site-header">
+            <h1>Airline Reservation System</h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a th:href="@{/}">Home</a></li>
+                    <li><a th:href="@{/flights}" class="active">Flights</a></li>
+                    <li><a th:href="@{/bookings}">My Bookings</a></li>
+                    <li><a th:href="@{/profile}">Profile</a></li>
+                    <li th:if="${#authorization.expression('isAuthenticated()')}">
+                        <a th:href="@{/logout}">Logout</a>
+                    </li>
+                    <li th:unless="${#authorization.expression('isAuthenticated()')}">
+                        <a th:href="@{/login}">Login</a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        
+        <!-- Flight Search Form -->
+        <section class="search-container">
+            <h2 class="search-title">Search Flights</h2>
+            <form id="flight-search-form" class="search-form">
+                <div class="form-group">
+                    <label for="from-airport">From</label>
+                    <input type="text" id="from-airport" name="fromAirport" class="form-control" placeholder="Airport code (e.g., JFK)" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="to-airport">To</label>
+                    <input type="text" id="to-airport" name="toAirport" class="form-control" placeholder="Airport code (e.g., LAX)" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="booking-date">Date</label>
+                    <input type="date" id="booking-date" name="bookingDate" class="form-control" required>
+                </div>
+                
+                <button type="submit" class="btn search-btn">Search Flights</button>
+            </form>
+        </section>
+        
+        <!-- Loading Indicator -->
+        <div id="loading-indicator">
+            <div class="spinner"></div>
+            <p>Searching for flights...</p>
+        </div>
+        
+        <!-- Error Message -->
+        <div id="error-message"></div>
+        
+        <!-- Flight Results -->
+        <section class="results-container">
+            <h2 class="results-title">Available Flights</h2>
+            <div id="flight-results">
+                <!-- Flight results will be displayed here -->
+                <div class="no-results">Search for flights to see available options.</div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Scripts -->
+    <script th:src="@{/js/flight-search.js}"></script>
+</body>
+</html>

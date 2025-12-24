@@ -1,0 +1,403 @@
+{
+  "info": {
+    "name": "Airline Admin Panel APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "b9f9a5d3-7c3c-4e52-9b7b-collection-admin"
+  },
+  "item": [
+    {
+      "name": "Admin Auth",
+      "item": [
+        {
+          "name": "Admin Signup",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/signup",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "signup"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin1\",\n  \"password\": \"StrongPass123\",\n  \"email\": \"admin1@example.com\",\n  \"fullName\": \"Admin One\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Admin Signin (Save Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let json = {};",
+                  "try { json = pm.response.json(); } catch(e) {}",
+                  "if (json && (json.token || json.accessToken)) {",
+                  "  const token = json.token || json.accessToken;",
+                  "  pm.environment.set('admin_token', token);",
+                  "}",
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/signin",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "signin"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin1\",\n  \"password\": \"StrongPass123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/dashboard",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "dashboard"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Airports",
+      "item": [
+        {
+          "name": "Create Airport",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/airports",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "airports"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"airportCode\": \"HYD\",\n  \"locationId\": \"HITEC\",\n  \"description\": \"Hyderabad Intl Terminal\",\n  \"country\": \"IN\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Airports",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/airports",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "airports"]
+            }
+          }
+        },
+        {
+          "name": "Delete Airport",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/airports/{{airportCode}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "airports", "{{airportCode}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Flights",
+      "item": [
+        {
+          "name": "Create Flight",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/flights",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "flights"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"flightId\": \"AI-101\",\n  \"originAirportCode\": \"HYD\",\n  \"destinationAirportCode\": \"BLR\",\n  \"duration\": \"02:15:00\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Flights",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/flights",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "flights"]
+            }
+          }
+        },
+        {
+          "name": "Update Flight",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/flights",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "flights"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"flightId\": \"AI-101\",\n  \"originAirportCode\": \"HYD\",\n  \"destinationAirportCode\": \"BLR\",\n  \"duration\": \"02:25:00\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Flight",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/flights/{{flightId}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "flights", "{{flightId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Schedules",
+      "item": [
+        {
+          "name": "Create Schedule",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" },
+              { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {"key": "scheduleId", "value": "SCH-001"},
+                {"key": "flightId", "value": "AI-101"},
+                {"key": "startingTime", "value": "06:30:00"},
+                {"key": "startingDate", "value": "2025-08-22"},
+                {"key": "stoppingDate", "value": "2025-08-22"},
+                {"key": "stoppingTime", "value": "08:55:00"},
+                {"key": "status", "value": "ON_TIME"},
+                {"key": "price", "value": "3499.0"}
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/admin/schedules",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "schedules"]
+            }
+          }
+        },
+        {
+          "name": "List Schedules",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/schedules",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "schedules"]
+            }
+          }
+        },
+        {
+          "name": "Update Schedule",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" },
+              { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {"key": "startingTime", "value": "07:00:00"},
+                {"key": "startingDate", "value": "2025-08-22"},
+                {"key": "stoppingDate", "value": "2025-08-22"},
+                {"key": "stoppingTime", "value": "09:25:00"},
+                {"key": "status", "value": "DELAYED"},
+                {"key": "price", "value": "3999.0"}
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/admin/schedules/{{scheduleId}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "schedules", "{{scheduleId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Schedule",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/schedules/{{scheduleId}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "schedules", "{{scheduleId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "List Bookings",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/bookings",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "bookings"]
+            }
+          }
+        },
+        {
+          "name": "Delete Booking",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/bookings/{{seatId}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "bookings", "{{seatId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Passengers",
+      "item": [
+        {
+          "name": "List Passengers",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/passengers",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "passengers"]
+            }
+          }
+        },
+        {
+          "name": "Delete Passenger",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/passengers/{{passengerId}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "passengers", "{{passengerId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/users",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "users"]
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/admin/users/{{passengerId}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "users", "{{passengerId}}"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8080" },
+    { "key": "airportCode", "value": "HYD" },
+    { "key": "flightId", "value": "AI-101" },
+    { "key": "scheduleId", "value": "SCH-001" },
+    { "key": "seatId", "value": "S1" },
+    { "key": "passengerId", "value": "1" }
+  ]
+}
